@@ -1760,84 +1760,6 @@
       "isOnClosableDialog": true
     },
     {
-      "elementToHighlightId": "#extension-search-bar",
-      "nextStepTrigger": {
-        "presenceOfElement": "#extension-list-item-DraggablePhysics"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Search for the **draggable** extension (for physics objects).",
-            "fr": "Cherchez l'extension **draggable**.",
-            "es": "Busca la extensión **draggable**.",
-            "pt": "Procure pela extensão **draggable**.",
-            "th": "ค้นหา **draggable** extension (สำหรับวัตถุฟิสิกส์)",
-            "ar": "البحث عن الملحق\n\n**draggable** (for physics objects)"
-          }
-        }
-      },
-      "isOnClosableDialog": true,
-      "skippable": true
-    },
-    {
-      "elementToHighlightId": "#extension-list-item-DraggablePhysics",
-      "nextStepTrigger": {
-        "presenceOfElement": "#install-extension-dialog"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Click on the extension.",
-            "fr": "Cliquez sur l'extension.",
-            "es": "Haz clic en la extensión.",
-            "pt": "Clique na extensão.",
-            "th": "คลิกที่ extension",
-            "ar": "النقر على الملحق."
-          }
-        }
-      },
-      "isOnClosableDialog": true
-    },
-    {
-      "elementToHighlightId": "#install-extension-dialog #install-extension-button",
-      "nextStepTrigger": {
-        "absenceOfElement": "#install-extension-dialog"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Install the extension in your project.",
-            "fr": "Installez l'extension dans votre projet.",
-            "es": "Instala la extensión en tu proyecto.",
-            "pt": "Instale a extensão no seu projeto.",
-            "th": "ติดตั้ง extension ในโปรเจกต์ของคุณ",
-            "ar": "تثبيت الملحق في مشروعك."
-          }
-        },
-        "placement": "left",
-        "mobilePlacement": "top"
-      },
-      "isOnClosableDialog": true
-    },
-    {
-      "elementToHighlightId": "#extension-search-dialog #close-button",
-      "nextStepTrigger": {
-        "absenceOfElement": "#extension-search-dialog"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Close the store.",
-            "fr": "Fermez le magasin.",
-            "es": "Cierra la tienda.",
-            "pt": "Feche a loja.",
-            "th": "ปิดหน้าต่างของร้านค้า",
-            "ar": "إغلاق المتجر."
-          }
-        }
-      }
-    },
-    {
       "elementToHighlightId": "#toolbar-open-objects-panel-button",
       "nextStepTrigger": {
         "presenceOfElement": "#add-new-object-button"
@@ -1911,7 +1833,7 @@
     {
       "elementToHighlightId": "#add-behavior-button",
       "nextStepTrigger": {
-        "presenceOfElement": "#behavior-item-DraggablePhysics--DraggablePhysics"
+        "presenceOfElement": "#extension-search-bar"
       },
       "tooltip": {
         "description": {
@@ -1926,6 +1848,26 @@
         }
       },
       "isOnClosableDialog": true
+    },
+    {
+      "elementToHighlightId": "#extension-search-bar",
+      "nextStepTrigger": {
+        "presenceOfElement": "#behavior-item-DraggablePhysics--DraggablePhysics"
+      },
+      "tooltip": {
+        "description": {
+          "messageByLocale": {
+            "en": "Search for the **draggable** extension (for physics objects).",
+            "fr": "Cherchez l'extension **draggable**.",
+            "es": "Busca la extensión **draggable**.",
+            "pt": "Procure pela extensão **draggable**.",
+            "th": "ค้นหา **draggable** extension (สำหรับวัตถุฟิสิกส์)",
+            "ar": "البحث عن الملحق\n\n**draggable** (for physics objects)"
+          }
+        }
+      },
+      "isOnClosableDialog": true,
+      "skippable": true
     },
     {
       "elementToHighlightId": "#behavior-item-DraggablePhysics--DraggablePhysics",
