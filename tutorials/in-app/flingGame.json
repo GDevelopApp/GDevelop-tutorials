@@ -6439,7 +6439,7 @@
     {
       "elementToHighlightId": "sceneInProjectManager:startScene",
       "nextStepTrigger": {
-        "presenceOfElement": "[id^=\"scene-item\"][data-default=\"true\"]"
+        "presenceOfElement": "sceneInProjectManager:startScene:[data-default=\"true\"]"
       },
       "tooltip": {
         "description": {
