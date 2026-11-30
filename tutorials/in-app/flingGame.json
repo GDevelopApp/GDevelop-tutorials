@@ -936,6 +936,7 @@
     },
     {
       "elementToHighlightId": "objectInObjectsList:target",
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "instanceAddedOnScene": "target"
       },
@@ -1111,6 +1112,7 @@
     },
     {
       "elementToHighlightId": "objectInObjectsList:block",
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "instanceAddedOnScene": "block",
         "instancesCount": 2
