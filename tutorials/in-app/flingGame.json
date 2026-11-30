@@ -3905,7 +3905,7 @@
       "id": "ClickOnGenerateLink",
       "elementToHighlightId": "[id$=online-web-button][id^=launch-export]",
       "nextStepTrigger": {
-        "presenceOfElement": "#open-online-export-button"
+        "absenceOfElement": "[id$=online-web-button][id^=launch-export]"
       },
       "tooltip": {
         "description": {
