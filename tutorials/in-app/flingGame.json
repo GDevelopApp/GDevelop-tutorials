@@ -3933,6 +3933,7 @@
       "nextStepTrigger": {
         "absenceOfElement": "#export-game-share-dialog"
       },
+      "disableBlockingLayer": true,
       "tooltip": {
         "description": {
           "messageByLocale": {
