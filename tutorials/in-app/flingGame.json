@@ -2792,9 +2792,9 @@
       }
     },
     {
-      "elementToHighlightId": "#layer-1 #layer-name",
+      "elementToHighlightId": "#layer-1",
       "nextStepTrigger": {
-        "valueEquals": "WinLayer"
+        "presenceOfElement": "#layer-1[data-scene=\"WinLayer\"]"
       },
       "tooltip": {
         "description": {
@@ -2813,7 +2813,7 @@
     {
       "elementToHighlightId": "#layer-1 #layer-visibility",
       "nextStepTrigger": {
-        "valueHasChanged": true
+        "presenceOfElement": "#layer-1[data-hidden=\"true\"]"
       },
       "tooltip": {
         "description": {
