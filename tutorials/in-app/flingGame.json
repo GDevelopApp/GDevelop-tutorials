@@ -4091,39 +4091,17 @@
     {
       "elementToHighlightId": "#project-manager [id^=\"scene-item\"][data-scene]:not([data-default=\"true\"])",
       "nextStepTrigger": {
-        "absenceOfElement": "sceneInProjectManager:startScene"
-      },
-      "mapProjectData": {
-        "startScene": "projectLastSceneName"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Right click on the new scene and change its name to “**StartScreen**”.",
-            "fr": "Faites un clic droit sur la nouvelle scène et changez son nom pour “**EcranOuverture**”.",
-            "es": "Haga clic derecho en la nueva escena y cambie su nombre a “**PantallaInicio**”.",
-            "pt": "Clique com o botão direito na nova cena e altere o nome para “**TelaInicial**”.",
-            "th": "คลิกขวาที่ scene ใหม่และเปลี่ยนชื่อเป็น “**StartScreen**”",
-            "ar": "نقرة بزر الفأرة الأيمن على المشهد الجديد وإعادة تسميته إلى **StartScreen**."
-          }
-        },
-        "placement": "right"
-      }
-    },
-    {
-      "elementToHighlightId": "sceneInProjectManager:startScene",
-      "nextStepTrigger": {
         "presenceOfElement": "editorTab:startScene:Scene"
       },
       "tooltip": {
         "description": {
           "messageByLocale": {
-            "en": "Once you're done, click on the item to open the new scene.",
-            "fr": "Une fois terminé, cliquez sur l'élément pour ouvrir la scène.",
-            "es": "Una vez terminado, haga clic en el elemento para abrir la escena.",
-            "pt": "Uma vez terminado, clique no item para abrir a nova cena.",
-            "th": "เมื่อเสร็จแล้ว คลิกที่ไอเทมเพื่อเปิด scene ใหม่",
-            "ar": "بمجرد الانتهاء، النقر عليه لفتح المشهد الجديد."
+            "en": "Right click on the new scene and change its name to “**StartScreen**”.\n\nOnce you're done, click on the item to open the new scene.",
+            "fr": "Faites un clic droit sur la nouvelle scène et changez son nom pour “**EcranOuverture**”.\n\nUne fois terminé, cliquez sur l'élément pour ouvrir la scène.",
+            "es": "Haga clic derecho en la nueva escena y cambie su nombre a “**PantallaInicio**”.\n\nUna vez terminado, haga clic en el elemento para abrir la escena.",
+            "pt": "Clique com o botão direito na nova cena e altere o nome para “**TelaInicial**”.\n\nUma vez terminado, clique no item para abrir a nova cena.",
+            "th": "คลิกขวาที่ scene ใหม่และเปลี่ยนชื่อเป็น “**StartScreen**”\n\nเมื่อเสร็จแล้ว คลิกที่ไอเทมเพื่อเปิด scene ใหม่",
+            "ar": "نقرة بزر الفأرة الأيمن على المشهد الجديد وإعادة تسميته إلى **StartScreen**.\n\nبمجرد الانتهاء، النقر عليه لفتح المشهد الجديد."
           }
         },
         "placement": "right"
