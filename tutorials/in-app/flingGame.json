@@ -4795,7 +4795,7 @@
     {
       "elementToHighlightId": "#instruction-editor-dialog #search-bar",
       "nextStepTrigger": {
-        "presenceOfElement": "#instruction-item-MouseButtonReleased"
+        "presenceOfElement": "#instruction-item-MouseButtonFromTextReleased"
       },
       "tooltip": {
         "description": {
@@ -4812,7 +4812,7 @@
       "isOnClosableDialog": true
     },
     {
-      "elementToHighlightId": "#instruction-item-MouseButtonReleased",
+      "elementToHighlightId": "#instruction-item-MouseButtonFromTextReleased",
       "nextStepTrigger": {
         "presenceOfElement": "#instruction-parameters-container"
       },
@@ -4833,7 +4833,7 @@
     {
       "elementToHighlightId": "#instruction-parameters-container select",
       "nextStepTrigger": {
-        "valueEquals": "Left"
+        "valueEquals": "\"Left\""
       },
       "tooltip": {
         "description": {
