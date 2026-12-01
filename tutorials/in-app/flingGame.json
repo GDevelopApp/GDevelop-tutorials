@@ -4494,6 +4494,25 @@
     {
       "elementToHighlightId": "objectInObjectsList:startText",
       "nextStepTrigger": {
+        "absenceOfElement": "#scene-editor[data-active] #objects-list input"
+      },
+      "tooltip": {
+        "description": {
+          "messageByLocale": {
+            "en": "Press **Enter** to keep the name $(startText) for now.",
+            "fr": "Appuyez sur **Entrée** pour garder le nom $(startText) pour l'instant.",
+            "es": "Presione **Enter** para mantener el nombre $(startText) por ahora.",
+            "pt": "Pressione **Enter** para manter o nome $(startText) por enquanto.",
+            "th": "กด **Enter** เพื่อใช้ชื่อ $(startText) ไปก่อน",
+            "ar": "اضغط على **Enter** للاحتفاظ بالاسم $(startText) في الوقت الحالي."
+          }
+        },
+        "placement": "left"
+      }
+    },
+    {
+      "elementToHighlightId": "objectInObjectsList:startText",
+      "nextStepTrigger": {
         "presenceOfElement": "#object-editor-dialog"
       },
       "tooltip": {
