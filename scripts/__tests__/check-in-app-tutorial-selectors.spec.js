@@ -196,6 +196,36 @@ describe('checkTutorial', () => {
     expect(problems[0].reason).toMatch(/UnknownEditor/);
   });
 
+  it('validates the state selector following a scene in the project manager', () => {
+    const tutorial = {
+      id: 'test',
+      initialProjectData: { gameScene: 'GameScene' },
+      flow: [
+        {
+          elementToHighlightId: 'sceneInProjectManager:gameScene',
+          nextStepTrigger: {
+            presenceOfElement:
+              'sceneInProjectManager:gameScene:[data-state="x"]',
+          },
+        },
+        {
+          nextStepTrigger: {
+            presenceOfElement:
+              'sceneInProjectManager:notDeclared:[data-default="true"]',
+          },
+        },
+      ],
+    };
+    const problems = checkTutorial(
+      tutorial,
+      sourceBlob + '\ndefault: this._isStartScene()'
+    );
+    expect(problems.map((problem) => problem.reason)).toEqual([
+      'attribute "data-state" was not found in the editor sources',
+      'selector "sceneInProjectManager:notDeclared:[data-default="true"]" references project data key "notDeclared" which is not declared in initialProjectData or any mapProjectData',
+    ]);
+  });
+
   it('returns no problem for a fully valid tutorial', () => {
     const tutorial = {
       id: 'test',
