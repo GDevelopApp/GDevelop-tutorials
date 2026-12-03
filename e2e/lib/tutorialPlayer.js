@@ -439,6 +439,8 @@ const performStepAction = async ({
     const textToType = extractTextToType(step);
     if (isTextInput && textToType) {
       await fillField(page, highlightedElementSelector, textToType);
+      // Inline rename inputs (tree view items) are only committed with Enter.
+      if (attempt > 1) await page.keyboard.press('Enter');
       return;
     }
     const sceneCanvas = page

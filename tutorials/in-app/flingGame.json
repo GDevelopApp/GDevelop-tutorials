@@ -936,6 +936,7 @@
     },
     {
       "elementToHighlightId": "objectInObjectsList:target",
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "instanceAddedOnScene": "target"
       },
@@ -1111,6 +1112,7 @@
     },
     {
       "elementToHighlightId": "objectInObjectsList:block",
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "instanceAddedOnScene": "block",
         "instancesCount": 2
@@ -1691,75 +1693,6 @@
       }
     },
     {
-      "id": "OpenPropertiesManagerForExtension",
-      "elementToHighlightId": "#main-toolbar-project-manager-button",
-      "nextStepTrigger": {
-        "presenceOfElement": "div[role=\"presentation\"]:is([data-open=true], :not([aria-hidden=true])) #project-manager-tab-extensions"
-      },
-      "tooltip": {
-        "title": {
-          "messageByLocale": {
-            "en": "Now we'll make it possible for the player to drag the $(projectile).",
-            "fr": "Maintenant, nous allons faire en sorte que le joueur puisse faire glisser $(projectile) avec sa souris.",
-            "es": "Ahora vamos a hacer que el jugador pueda arrastrar $(projectile) con el ratón.",
-            "pt": "Agora vamos fazer com que o jogador possa arrastar $(projectile) com o mouse.",
-            "th": "ทีนี้เราจะทำให้ผู้เล่นสามารถลาก $(projectile)",
-            "ar": "الآن هيّا نجعل اللاعبين قادرين على سحب الـ $(projectile)."
-          }
-        },
-        "description": {
-          "messageByLocale": {
-            "en": "For this, we will install an **extension**.\n\nOpen the **Project Manager**.",
-            "fr": "Pour cela, nous allons installer un **extension**.\n\nOuvrez le **Gestionnaire de projet**.",
-            "es": "Para ello, vamos a instalar una **extensión**.\n\nAbre el **Gestor de proyectos**.",
-            "pt": "Para isso, vamos instalar uma **extensão**.\n\nAbra o **Gerenciador de projetos**.",
-            "th": "โดยเราจะติดตั้ง **extension**\n\nเปิด **โปรเจกต์เมเนเจอร์**",
-            "ar": "للقيام بذلك، سوف نقوم بتثبيت **ملحق**.\n\nفتح **مدير المشروع**."
-          }
-        },
-        "placement": "right"
-      }
-    },
-    {
-      "elementToHighlightId": "div[role=\"presentation\"]:is([data-open=true], :not([aria-hidden=true])) #project-manager-tab-extensions",
-      "nextStepTrigger": {
-        "presenceOfElement": "#project-manager-extension-search-or-create"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Open the **Extensions** tab.",
-            "fr": "Ouvrez l'onglet **Extensions**.",
-            "es": "Abre la pestaña **Extensiones**.",
-            "pt": "Abra a guia **Extensões**.",
-            "th": "เปิดแท็บ **Extensions**",
-            "ar": "فتح نافذة **الملحقات**."
-          }
-        }
-      },
-      "isOnClosableDialog": true,
-      "skippable": true
-    },
-    {
-      "elementToHighlightId": "#project-manager-extension-search-or-create",
-      "nextStepTrigger": {
-        "presenceOfElement": "#extension-search-dialog"
-      },
-      "tooltip": {
-        "description": {
-          "messageByLocale": {
-            "en": "Open the extension store",
-            "fr": "Ouvrez le **Magasin d'extension**.",
-            "es": "Abre la **Tienda de extensiones**.",
-            "pt": "Abra a **Loja de extensões**.",
-            "th": "เปิดร้านค้า extension",
-            "ar": "فتح متجر الملحقات"
-          }
-        }
-      },
-      "isOnClosableDialog": true
-    },
-    {
       "elementToHighlightId": "#toolbar-open-objects-panel-button",
       "nextStepTrigger": {
         "presenceOfElement": "#add-new-object-button"
@@ -1796,6 +1729,16 @@
         "presenceOfElement": "#object-editor-dialog"
       },
       "tooltip": {
+        "title": {
+          "messageByLocale": {
+            "en": "Now we'll make it possible for the player to drag the $(projectile).",
+            "fr": "Maintenant, nous allons faire en sorte que le joueur puisse faire glisser $(projectile) avec sa souris.",
+            "es": "Ahora vamos a hacer que el jugador pueda arrastrar $(projectile) con el ratón.",
+            "pt": "Agora vamos fazer com que o jogador possa arrastar $(projectile) com o mouse.",
+            "th": "ทีนี้เราจะทำให้ผู้เล่นสามารถลาก $(projectile)",
+            "ar": "الآن هيّا نجعل اللاعبين قادرين على سحب الـ $(projectile)."
+          }
+        },
         "placement": "left",
         "description": {
           "messageByLocale": {
@@ -2185,6 +2128,7 @@
     {
       "elementToHighlightId": "#toolbar-open-properties-panel-button",
       "skippable": true,
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "presenceOfElement": "#instance-properties-editor"
       },
@@ -2203,6 +2147,7 @@
       }
     },
     {
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "presenceOfElement": "#instance-properties-editor [id=\"Z Order\"]"
       },
@@ -2224,6 +2169,7 @@
     {
       "elementToHighlightId": "#toolbar-open-properties-panel-button",
       "skippable": true,
+      "interactsWithCanvas": true,
       "nextStepTrigger": {
         "presenceOfElement": "#instance-properties-editor"
       },
@@ -2849,9 +2795,9 @@
       }
     },
     {
-      "elementToHighlightId": "#layer-1 #layer-name",
+      "elementToHighlightId": "#layer-1",
       "nextStepTrigger": {
-        "valueEquals": "WinLayer"
+        "presenceOfElement": "#layer-1[data-scene=\"WinLayer\"]"
       },
       "tooltip": {
         "description": {
@@ -2870,7 +2816,7 @@
     {
       "elementToHighlightId": "#layer-1 #layer-visibility",
       "nextStepTrigger": {
-        "valueHasChanged": true
+        "presenceOfElement": "#layer-1[data-hidden=\"true\"]"
       },
       "tooltip": {
         "description": {
@@ -3959,7 +3905,7 @@
       "id": "ClickOnGenerateLink",
       "elementToHighlightId": "[id$=online-web-button][id^=launch-export]",
       "nextStepTrigger": {
-        "presenceOfElement": "#open-online-export-button"
+        "absenceOfElement": "[id$=online-web-button][id^=launch-export]"
       },
       "tooltip": {
         "description": {
@@ -3987,6 +3933,7 @@
       "nextStepTrigger": {
         "absenceOfElement": "#export-game-share-dialog"
       },
+      "disableBlockingLayer": true,
       "tooltip": {
         "description": {
           "messageByLocale": {
@@ -4121,7 +4068,7 @@
     {
       "elementToHighlightId": "#project-manager #add-new-scene-button",
       "nextStepTrigger": {
-        "presenceOfElement": "#scene-item-1"
+        "presenceOfElement": "#project-manager [id^=\"scene-item\"][data-scene]:not([data-default=\"true\"])"
       },
       "tooltip": {
         "description": {
@@ -4142,7 +4089,7 @@
       }
     },
     {
-      "elementToHighlightId": "#project-manager #scene-item-1",
+      "elementToHighlightId": "#project-manager [id^=\"scene-item\"][data-scene]:not([data-default=\"true\"])",
       "nextStepTrigger": {
         "presenceOfElement": "editorTab:startScene:Scene"
       },
@@ -4547,6 +4494,25 @@
     {
       "elementToHighlightId": "objectInObjectsList:startText",
       "nextStepTrigger": {
+        "absenceOfElement": "#scene-editor[data-active] #objects-list input"
+      },
+      "tooltip": {
+        "description": {
+          "messageByLocale": {
+            "en": "Press **Enter** to keep the name $(startText) for now.",
+            "fr": "Appuyez sur **Entrée** pour garder le nom $(startText) pour l'instant.",
+            "es": "Presione **Enter** para mantener el nombre $(startText) por ahora.",
+            "pt": "Pressione **Enter** para manter o nome $(startText) por enquanto.",
+            "th": "กด **Enter** เพื่อใช้ชื่อ $(startText) ไปก่อน",
+            "ar": "اضغط على **Enter** للاحتفاظ بالاسم $(startText) في الوقت الحالي."
+          }
+        },
+        "placement": "left"
+      }
+    },
+    {
+      "elementToHighlightId": "objectInObjectsList:startText",
+      "nextStepTrigger": {
         "presenceOfElement": "#object-editor-dialog"
       },
       "tooltip": {
@@ -4829,7 +4795,7 @@
     {
       "elementToHighlightId": "#instruction-editor-dialog #search-bar",
       "nextStepTrigger": {
-        "presenceOfElement": "#instruction-item-MouseButtonReleased"
+        "presenceOfElement": "#instruction-item-MouseButtonFromTextReleased"
       },
       "tooltip": {
         "description": {
@@ -4846,7 +4812,7 @@
       "isOnClosableDialog": true
     },
     {
-      "elementToHighlightId": "#instruction-item-MouseButtonReleased",
+      "elementToHighlightId": "#instruction-item-MouseButtonFromTextReleased",
       "nextStepTrigger": {
         "presenceOfElement": "#instruction-parameters-container"
       },
@@ -4867,7 +4833,7 @@
     {
       "elementToHighlightId": "#instruction-parameters-container select",
       "nextStepTrigger": {
-        "valueEquals": "Left"
+        "valueEquals": "\"Left\""
       },
       "tooltip": {
         "description": {
@@ -6470,7 +6436,7 @@
     {
       "elementToHighlightId": "sceneInProjectManager:startScene",
       "nextStepTrigger": {
-        "presenceOfElement": "[id^=\"scene-item\"][data-default=\"true\"]"
+        "presenceOfElement": "sceneInProjectManager:startScene:[data-default=\"true\"]"
       },
       "tooltip": {
         "description": {

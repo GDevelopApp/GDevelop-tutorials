@@ -95,9 +95,11 @@ const DYNAMIC_ID_FAMILIES = [
  * be found in the sources.
  */
 const KNOWN_CAMEL_CASE_DATASET_KEYS = [
+  'default',
   'effective',
   'global',
   'groupName',
+  'hidden',
   'isFiltered',
 ];
 
@@ -307,6 +309,17 @@ const extractSelectorUsages = (tutorial) => {
 };
 
 /**
+ * `sceneInProjectManager:<sceneKey>` can be followed by a selector checking the
+ * state of the scene item (e.g. `sceneInProjectManager:startScene:[data-default="true"]`).
+ * @param {string} selector
+ * @returns {{ sceneKey: string, stateSelector: string }}
+ */
+const getSceneInProjectManagerParts = (selector) => {
+  const [, sceneKey, ...stateSelectorParts] = selector.split(':');
+  return { sceneKey, stateSelector: stateSelectorParts.join(':') };
+};
+
+/**
  * Checks a project data accessor selector (e.g. `objectInObjectsList:player`)
  * or an `editorIsActive` value against the keys declared by the tutorial.
  * @param {string} selector
@@ -357,7 +370,9 @@ const checkProjectDataAccessor = (selector, field, declaredDataKeys) => {
     return reasons;
   }
 
-  const dataKey = selector.slice(selector.indexOf(':') + 1);
+  const dataKey = selector.startsWith('sceneInProjectManager:')
+    ? getSceneInProjectManagerParts(selector).sceneKey
+    : selector.slice(selector.indexOf(':') + 1);
   if (!declaredDataKeys.has(dataKey)) {
     return [
       `selector "${selector}" references project data key "${dataKey}" which is not declared in initialProjectData or any mapProjectData`,
@@ -429,6 +444,12 @@ const checkTutorial = (tutorial, sourceBlob) => {
     const reasons = isProjectDataAccessor
       ? checkProjectDataAccessor(usage.selector, usage.field, declaredDataKeys)
       : checkCssSelector(usage.selector, sourceBlob);
+    if (usage.selector.startsWith('sceneInProjectManager:')) {
+      const { stateSelector } = getSceneInProjectManagerParts(usage.selector);
+      if (stateSelector) {
+        reasons.push(...checkCssSelector(stateSelector, sourceBlob));
+      }
+    }
     for (const reason of reasons) {
       problems.push({
         tutorialId: tutorial.id,
