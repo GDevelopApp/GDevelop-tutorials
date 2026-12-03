@@ -16,7 +16,7 @@
     "pixelsRounding": false,
     "projectUuid": "f1f1c1c9-25ab-4ff5-89af-7061d8c42bf0",
     "scaleMode": "linear",
-    "sizeOnStartupMode": "adaptWidth",
+    "sizeOnStartupMode": "",
     "templateSlug": "platformer-3d-tutorial",
     "version": "1.0.0",
     "name": "3d Object Tutorial",

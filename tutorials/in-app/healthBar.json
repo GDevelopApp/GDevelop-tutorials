@@ -959,7 +959,7 @@
     {
       "elementToHighlightId": "#expression-parameters-editor-dialog #parameter-0-object-selector",
       "nextStepTrigger": {
-        "valueHasChanged": true
+        "valueEquals": "Player"
       },
       "tooltip": {
         "description": {
