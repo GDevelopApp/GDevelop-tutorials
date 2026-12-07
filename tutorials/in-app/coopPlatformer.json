@@ -74,6 +74,10 @@
     "SwitchToEvents1": {
       "editor": "EventsSheet",
       "scene": "GameScene"
+    },
+    "SwitchToLobby": {
+      "editor": "Scene",
+      "scene": "Lobby"
     }
   },
   "availableLocales": [
@@ -636,6 +640,37 @@
       },
       "nextStepTrigger": {
         "absenceOfElement": "#instruction-editor-dialog"
+      }
+    },
+    {
+      "id": "SwitchToLobby",
+      "elementToHighlightId": "editorTab:Lobby:Scene",
+      "nextStepTrigger": {
+        "editorIsActive": "Lobby:Scene"
+      },
+      "tooltip": {
+        "description": {
+          "messageByLocale": {
+            "en": "Open the $(Lobby) editor.",
+            "fr": "Ouvrez l'éditeur $(Lobby).",
+            "ar": "افتح محرر $(Lobby).",
+            "de": "Öffnen Sie den $(Lobby)-Editor.",
+            "es": "Abre el editor de $(Lobby).",
+            "fi": "Avaa $(Lobby) -editori.",
+            "it": "Apri l'editor di $(Lobby).",
+            "tr": "$(Lobby) düzenleyicisini açın.",
+            "ja": "$(Lobby)エディターを開きます。",
+            "ko": "$(Lobby) 편집기를 엽니다.",
+            "pl": "Otwórz edytor $(Lobby).",
+            "pt": "Abra o editor de $(Lobby).",
+            "th": "เปิดตัวแก้ไข $(Lobby)",
+            "ru": "Откройте редактор $(Lobby).",
+            "sl": "Odprite urejevalnik $(Lobby).",
+            "sq": "Hapni redaktorin $(Lobby).",
+            "uk": "Відкрийте редактор $(Lobby).",
+            "zh": "打开 $(Lobby) 编辑器。"
+          }
+        }
       }
     },
     {

@@ -1417,6 +1417,12 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Once"
+                  },
+                  "parameters": []
                 }
               ],
               "actions": [
@@ -1447,9 +1453,9 @@
                   "parameters": [
                     "EndingDialog",
                     "=",
-                    "ScreenWidth()/2",
+                    "CameraCenterX(\"Interface\")",
                     "=",
-                    "ScreenHeight()/2"
+                    "CameraCenterY(\"Interface\")"
                   ]
                 }
               ]

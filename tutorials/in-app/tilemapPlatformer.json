@@ -178,7 +178,7 @@
       "tooltip": {
         "description": {
           "messageByLocale": {
-            "en": "Open the **instance** properties panel. And click the terrain in the scene.",
+            "en": "Open the **instance** properties panel and select the instance of $(tilemap) in the scene.",
             "fr": "Ouvrez le panneau des propriétés de l'**instance** et sélectionnez l'instance de $(tilemap) dans la scène.",
             "ar": "افتح لوحة خصائص **النسخة** وحدد النسخة من $(tilemap) في المشهد.",
             "de": "Öffnen Sie das Eigenschaftenfeld der **Instanz** und wählen Sie die Instanz von $(tilemap) in der Szene aus.",
@@ -200,7 +200,38 @@
         }
       },
       "nextStepTrigger": {
+        "presenceOfElement": "#instance-properties-editor, #scene-properties-editor, #object-properties-editor"
+      },
+      "skippable": true
+    },
+    {
+      "nextStepTrigger": {
         "presenceOfElement": "#freehandBrush"
+      },
+      "tooltip": {
+        "standalone": true,
+        "description": {
+          "messageByLocale": {
+            "en": "Select the instance of $(tilemap) in the scene.",
+            "fr": "Sélectionnez l'instance de $(tilemap) dans la scène.",
+            "ar": "حدد النسخة من $(tilemap) في المشهد.",
+            "de": "Wählen Sie die Instanz von $(tilemap) in der Szene aus.",
+            "es": "Selecciona la instancia de $(tilemap) en la escena.",
+            "fi": "Valitse $(tilemap) instanssi kohtauksessa.",
+            "it": "Seleziona l'istanza di $(tilemap) nella scena.",
+            "tr": "Sahnede $(tilemap) örneğini seçin.",
+            "ja": "シーン内の$(tilemap)のインスタンスを選択します。",
+            "ko": "장면에서 $(tilemap)의 인스턴스를 선택합니다.",
+            "pl": "Wybierz instancję $(tilemap) w scenie.",
+            "pt": "Selecione a instância de $(tilemap) na cena.",
+            "ru": "Выберите экземпляр $(tilemap) на сцене.",
+            "sl": "Izberite instanco $(tilemap) v prizoru.",
+            "sq": "Zgjidhni instancën e $(tilemap) në skenë.",
+            "th": "เลือกอินสแตนซ์ของ $(tilemap) ในฉาก",
+            "uk": "Виберіть екземпляр $(tilemap) на сцені.",
+            "zh": "选择场景中的 $(tilemap) 实例。"
+          }
+        }
       },
       "skippable": true,
       "interactsWithCanvas": true
@@ -402,6 +433,7 @@
       },
       "tooltip": {
         "placement": "left",
+        "mobilePlacement": "top",
         "description": {
           "messageByLocale": {
             "en": "Open the **$(tilemap)** object.\n\nDouble-click on it.",
@@ -751,7 +783,8 @@
             "zh": "在这里，我们将输入我们**$(tilemap)**对象中苹果的瓷砖ID；瓷砖ID是**13**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -783,7 +816,8 @@
             "zh": "在这里，我们输入**$(player)**在x轴上的位置。\n\n输入**Slime.CenterX()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -815,7 +849,8 @@
             "zh": "然后在y轴上。\n\n输入**Slime.CenterY()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -971,7 +1006,8 @@
             "zh": "在这里，我们输入**$(player)**在x轴上的位置。\n\n输入**Slime.CenterX()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -1003,7 +1039,8 @@
             "zh": "然后在y轴上。\n\n输入**Slime.CenterY()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
