@@ -433,6 +433,7 @@
       },
       "tooltip": {
         "placement": "left",
+        "mobilePlacement": "top",
         "description": {
           "messageByLocale": {
             "en": "Open the **$(tilemap)** object.\n\nDouble-click on it.",
@@ -782,7 +783,8 @@
             "zh": "在这里，我们将输入我们**$(tilemap)**对象中苹果的瓷砖ID；瓷砖ID是**13**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -814,7 +816,8 @@
             "zh": "在这里，我们输入**$(player)**在x轴上的位置。\n\n输入**Slime.CenterX()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -846,7 +849,8 @@
             "zh": "然后在y轴上。\n\n输入**Slime.CenterY()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -1002,7 +1006,8 @@
             "zh": "在这里，我们输入**$(player)**在x轴上的位置。\n\n输入**Slime.CenterX()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },
@@ -1034,7 +1039,8 @@
             "zh": "然后在y轴上。\n\n输入**Slime.CenterY()**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "isOnClosableDialog": true
     },

@@ -74,6 +74,10 @@
     "SwitchToEvents1": {
       "editor": "EventsSheet",
       "scene": "GameScene"
+    },
+    "SwitchToLobby": {
+      "editor": "Scene",
+      "scene": "Lobby"
     }
   },
   "availableLocales": [
@@ -639,6 +643,7 @@
       }
     },
     {
+      "id": "SwitchToLobby",
       "elementToHighlightId": "editorTab:Lobby:Scene",
       "nextStepTrigger": {
         "editorIsActive": "Lobby:Scene"

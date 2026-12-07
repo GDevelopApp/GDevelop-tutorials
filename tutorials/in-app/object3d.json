@@ -533,7 +533,8 @@
             "zh": "**选择** 然后 **拖动** $(platform) 到 **场景**。"
           }
         },
-        "placement": "left"
+        "placement": "left",
+        "mobilePlacement": "top"
       },
       "interactsWithCanvas": true,
       "disableBlockingLayer": true
