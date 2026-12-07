@@ -222,6 +222,31 @@ const fillField = async (page, selector, value, { anyValue = false } = {}) => {
 };
 
 /**
+ * Clicks a point of the scene canvas, a different one at each attempt, to
+ * click something in the scene (e.g. "click the terrain").
+ * @param {import('@playwright/test').Page} page
+ * @param {number} attempt
+ */
+const clickSceneCanvasProbePoint = async (page, attempt) => {
+  const canvasBox = await page
+    .locator('#scene-editor[data-active="true"] canvas')
+    .first()
+    .boundingBox();
+  if (!canvasBox) return;
+  const probePoints = [
+    [0.3, 0.65],
+    [0.15, 0.5],
+    [0.6, 0.85],
+  ];
+  const [fractionX, fractionY] =
+    probePoints[(attempt - 1) % probePoints.length];
+  await page.mouse.click(
+    canvasBox.x + canvasBox.width * fractionX,
+    canvasBox.y + canvasBox.height * fractionY
+  );
+};
+
+/**
  * Performs the user action expected by the current step.
  * @param {{
  *   page: import('@playwright/test').Page,
@@ -454,20 +479,7 @@ const performStepAction = async ({
       if (attempt > 1) {
         await element.click({ timeout: 10 * 1000 });
       }
-      const canvasBox = await sceneCanvas.boundingBox();
-      if (canvasBox) {
-        const probePoints = [
-          [0.3, 0.65],
-          [0.15, 0.5],
-          [0.6, 0.85],
-        ];
-        const [fractionX, fractionY] =
-          probePoints[(attempt - 1) % probePoints.length];
-        await page.mouse.click(
-          canvasBox.x + canvasBox.width * fractionX,
-          canvasBox.y + canvasBox.height * fractionY
-        );
-      }
+      await clickSceneCanvasProbePoint(page, attempt);
       return;
     }
     // Opening the object editor from an objects list item requires a double
@@ -482,6 +494,19 @@ const performStepAction = async ({
     } else {
       await element.click({ timeout: 10 * 1000 });
     }
+    return;
+  }
+
+  if (
+    step.interactsWithCanvas &&
+    (await page
+      .locator('#scene-editor[data-active="true"] canvas')
+      .first()
+      .count())
+  ) {
+    // No element highlighted: the step only asks to click something in the
+    // scene (e.g. "select the instance").
+    await clickSceneCanvasProbePoint(page, attempt);
     return;
   }
 
