@@ -92,6 +92,22 @@ const completeLoginDialogIfPresent = async (page) => {
 };
 
 /**
+ * Turns on the "Use experimental real-time 2D scene editor" preference before
+ * the editor loads (preferences missing from the stored ones get their
+ * default value).
+ * @param {import('@playwright/test').BrowserContext} context
+ */
+const enableRealTime2DEditor = async (context) => {
+  await context.addInitScript(() => {
+    const preferences = JSON.parse(
+      localStorage.getItem('gd-preferences') || '{}'
+    );
+    preferences.useRealTime2DEditor = true;
+    localStorage.setItem('gd-preferences', JSON.stringify(preferences));
+  });
+};
+
+/**
  * Opens the editor and starts the given tutorial through the same flow as a
  * user clicking a lesson card: the start dialog is opened via the
  * `initial-dialog=guided-lesson` URL argument, and the dialog's primary button
@@ -124,6 +140,7 @@ const getTutorialState = async (page) => {
 module.exports = {
   loadAllTutorials,
   serveLocalTutorials,
+  enableRealTime2DEditor,
   completeLoginDialogIfPresent,
   startTutorial,
   getTutorialState,

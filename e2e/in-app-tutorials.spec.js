@@ -5,11 +5,13 @@
  *
  * Run with: npx playwright test --config e2e/playwright.config.js
  * Filter tutorials with: TUTORIAL_IDS=timer,healthBar
+ * Use the real-time 2D editor (a preference) with: REAL_TIME_2D_EDITOR=1
  */
 const { test } = require('@playwright/test');
 const {
   loadAllTutorials,
   serveLocalTutorials,
+  enableRealTime2DEditor,
   startTutorial,
 } = require('./lib/gdevelopEditor');
 const { playTutorial } = require('./lib/tutorialPlayer');
@@ -53,6 +55,7 @@ for (const tutorial of tutorials) {
       'This tutorial is known to be broken on this layout.'
     );
     await serveLocalTutorials(context, allTutorials);
+    if (process.env.REAL_TIME_2D_EDITOR) await enableRealTime2DEditor(context);
     await startTutorial(page, tutorial.id);
     await playTutorial({
       page,
