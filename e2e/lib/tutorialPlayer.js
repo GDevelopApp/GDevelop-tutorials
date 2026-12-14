@@ -17,6 +17,13 @@ const STEP_ADVANCE_TIMEOUT_MS = 20 * 1000;
 /** How many times to re-perform an action before declaring the step broken. */
 const MAX_ATTEMPTS_PER_STEP = 3;
 
+// Where instances are added and clicked: the canvas of the classic 2D editor,
+// or the frame of the real-time 2D editor (a preference) and of the 3D editor.
+const SCENE_SURFACE_SELECTOR = [
+  '#scene-editor[data-active="true"] canvas',
+  '#scene-editor[data-active="true"] #instances-editor-embedded-game-frame-hole',
+].join(', ');
+
 /** @param {any} translatedText @returns {string} */
 const getEnglishMessage = (translatedText) => {
   if (!translatedText) return '';
@@ -229,7 +236,7 @@ const fillField = async (page, selector, value, { anyValue = false } = {}) => {
  */
 const clickSceneCanvasProbePoint = async (page, attempt) => {
   const canvasBox = await page
-    .locator('#scene-editor[data-active="true"] canvas')
+    .locator(SCENE_SURFACE_SELECTOR)
     .first()
     .boundingBox();
   if (!canvasBox) return;
@@ -391,9 +398,7 @@ const performStepAction = async ({
     }
     // The object can also be below the fold of the list.
     await source.scrollIntoViewIfNeeded().catch(() => {});
-    const canvas = page
-      .locator('#scene-editor[data-active="true"] canvas')
-      .first();
+    const canvas = page.locator(SCENE_SURFACE_SELECTOR).first();
     // Manual mouse drag: the objects list uses mouse-based drag and drop onto
     // the scene canvas.
     const sourceBox = await source.boundingBox();
@@ -468,9 +473,7 @@ const performStepAction = async ({
       if (attempt > 1) await page.keyboard.press('Enter');
       return;
     }
-    const sceneCanvas = page
-      .locator('#scene-editor[data-active="true"] canvas')
-      .first();
+    const sceneCanvas = page.locator(SCENE_SURFACE_SELECTOR).first();
     if (step.interactsWithCanvas && (await sceneCanvas.count())) {
       // The step also requires clicking something in the scene (e.g. "click
       // the terrain"): probe a few points of the scene canvas. The highlighted
@@ -499,10 +502,7 @@ const performStepAction = async ({
 
   if (
     step.interactsWithCanvas &&
-    (await page
-      .locator('#scene-editor[data-active="true"] canvas')
-      .first()
-      .count())
+    (await page.locator(SCENE_SURFACE_SELECTOR).first().count())
   ) {
     // No element highlighted: the step only asks to click something in the
     // scene (e.g. "select the instance").

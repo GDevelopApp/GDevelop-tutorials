@@ -12,6 +12,7 @@ const path = require('path');
  * - GDEVELOP_ROOT_PATH: path to a GDevelop checkout with `npm install` ran in
  *   newIDE/app (default: ./GDevelop or ../GDevelop relative to this repository).
  * - TUTORIAL_IDS: comma-separated list of tutorial ids to test (default: all).
+ * - REAL_TIME_2D_EDITOR: set to 1 to use the real-time 2D editor (a preference).
  */
 
 const fs = require('fs');
