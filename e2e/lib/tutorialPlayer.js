@@ -235,21 +235,33 @@ const fillField = async (page, selector, value, { anyValue = false } = {}) => {
  * @param {number} attempt
  */
 const clickSceneCanvasProbePoint = async (page, attempt) => {
-  const canvasBox = await page
-    .locator(SCENE_SURFACE_SELECTOR)
-    .first()
-    .boundingBox();
-  if (!canvasBox) return;
-  const probePoints = [
-    [0.3, 0.65],
-    [0.15, 0.5],
-    [0.6, 0.85],
-  ];
+  const surface = page.locator(SCENE_SURFACE_SELECTOR).first();
+  const surfaceBox = await surface.boundingBox();
+  if (!surfaceBox) return;
+  // The game frame (real-time 2D editor and 3D editor) shows the whole game
+  // area, centered and smaller than the canvas of the classic 2D editor.
+  const isGameFrame = await surface.evaluate(
+    (element) => element.tagName !== 'CANVAS'
+  );
+  const probePoints = isGameFrame
+    ? [
+        [0.5, 0.5],
+        [0.45, 0.55],
+        [0.55, 0.45],
+      ]
+    : [
+        [0.3, 0.65],
+        [0.15, 0.5],
+        [0.6, 0.85],
+      ];
   const [fractionX, fractionY] =
     probePoints[(attempt - 1) % probePoints.length];
+  // Hold the button a bit: the game frame reads the mouse once per rendered
+  // frame, and misses a click shorter than that (slow headless rendering).
   await page.mouse.click(
-    canvasBox.x + canvasBox.width * fractionX,
-    canvasBox.y + canvasBox.height * fractionY
+    surfaceBox.x + surfaceBox.width * fractionX,
+    surfaceBox.y + surfaceBox.height * fractionY,
+    { delay: 200 }
   );
 };
 
